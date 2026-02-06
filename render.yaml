@@ -1,0 +1,16 @@
+services:
+  - type: worker
+    name: school-food-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot_core.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GOOGLE_CREDENTIALS_JSON
+        sync: false
+      - key: SPREADSHEET_ID
+        value: "1tJEfZ6Ejl_B1aldIW_gvABgt-Ea73XjGtkk4RyqQEO4"
+      - key: SHEET_NAME
+        value: "2026_02"
